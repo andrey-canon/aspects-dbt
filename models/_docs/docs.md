@@ -145,3 +145,31 @@ Django signal on the openedx-core `StudentCompetencyCriteriaGroupStatus` model, 
 course-level groups only. It is the only place AttemptedNotDemonstrated is stored per
 competency and course.
 {% enddocs %}
+
+{% docs platform_user_id %}
+The id of the user in the platform auth_user table
+{% enddocs %}
+
+{% docs enrollment_is_active %}
+Whether the course enrollment is active; false after the learner unenrolls
+{% enddocs %}
+
+{% docs platform_row_version %}
+Version of the row written by mysql_ch_replicator; the highest version is the current one
+{% enddocs %}
+
+{% docs enrollment_created %}
+When the course enrollment was created. The platform copy holds it as a Nullable(DateTime64(6)); course_enrollment holds it as the text the course enrollment sink writes (ISO 8601 with "Z", no fraction when the microseconds are zero, empty if missing)
+{% enddocs %}
+
+{% docs platform_dump_id %}
+A UUID generated for each row by the platform course_enrollment views, in place of the sink run's dump_id
+{% enddocs %}
+
+{% docs platform_time_last_dumped %}
+When the platform course_enrollment views wrote the row, in the text format the course enrollment sink uses for its time_last_dumped
+{% enddocs %}
+
+{% docs platform_username %}
+The username of the learner from the platform auth_user copy; empty until the user's row has been replicated
+{% enddocs %}

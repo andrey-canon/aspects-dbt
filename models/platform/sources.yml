@@ -1,0 +1,47 @@
+version: 2
+
+sources:
+  - name: platform
+    database: "{{ env_var('ASPECTS_PLATFORM_DATABASE', 'platform') }}"
+    description: >
+      Copies of platform MySQL tables kept by mysql_ch_replicator
+      (tutor-contrib-aspects, ASPECTS_ENABLE_PLATFORM_REPLICATION). Every change
+      is a new row versioned by _version; deletes are not replicated.
+    tables:
+      - name: student_courseenrollment
+        description: Copy of the platform student_courseenrollment table
+        columns:
+          - name: id
+            description: '{{ doc("id") }}'
+            type: Int32
+          - name: course_id
+            description: '{{ doc("course_key") }}'
+            type: String
+          - name: created
+            description: '{{ doc("enrollment_created") }}'
+            type: Nullable(DateTime64(6))
+          - name: is_active
+            description: '{{ doc("enrollment_is_active") }}'
+            type: Bool
+          - name: mode
+            description: '{{ doc("enrollment_mode") }}'
+            type: String
+          - name: user_id
+            description: '{{ doc("platform_user_id") }}'
+            type: Int32
+          - name: _version
+            description: '{{ doc("platform_row_version") }}'
+            type: UInt64
+
+      - name: auth_user
+        description: Copy of the platform auth_user table (every column; only id and username are used)
+        columns:
+          - name: id
+            description: '{{ doc("platform_user_id") }}'
+            type: Int32
+          - name: username
+            description: '{{ doc("platform_username") }}'
+            type: String
+          - name: _version
+            description: '{{ doc("platform_row_version") }}'
+            type: UInt64

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: course_enrollment
+    docs:
+        node_color: '{{ var("color_platform") }}'
+    description: >
+      The rows the course enrollment sink writes to event_sink.course_enrollment,
+      rebuilt from the platform replication copies by the course_enrollment_mv
+      (enrollment changes) and course_enrollment_user_mv (a user that arrives or
+      is renamed) materialized views. Same columns, types and ordering as
+      event_sink.course_enrollment, so both can be compared with one query.
+    columns:
+      - name: id
+        data_type: Int32
+        description: '{{ doc("id") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: created
+        data_type: String
+        description: '{{ doc("enrollment_created") }}'
+      - name: is_active
+        data_type: Bool
+        description: '{{ doc("enrollment_is_active") }}'
+      - name: mode
+        data_type: LowCardinality(String)
+        description: '{{ doc("enrollment_mode") }}'
+      - name: username
+        data_type: String
+        description: '{{ doc("platform_username") }}'
+      - name: user_id
+        data_type: Int32
+        description: '{{ doc("platform_user_id") }}'
+      - name: dump_id
+        data_type: UUID
+        description: '{{ doc("platform_dump_id") }}'
+      - name: time_last_dumped
+        data_type: String
+        description: '{{ doc("platform_time_last_dumped") }}'
